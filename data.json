@@ -1,0 +1,72 @@
+{
+  "nextItemId": 104,
+  "nextOrderId": 5002,
+  "items": [
+    {
+      "id": 101,
+      "name": "Cappuccino",
+      "price": 120,
+      "category": "Coffee",
+      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=80",
+      "description": "Classic espresso with steamed milk and a rich foam cap.",
+      "ingredients": "espresso, steamed milk, milk foam",
+      "available": true
+    },
+    {
+      "id": 102,
+      "name": "Veg Puff",
+      "price": 45,
+      "category": "Snacks",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80",
+      "description": "Flaky pastry with a lightly spiced vegetable filling.",
+      "ingredients": "puff pastry, potato, peas, spices",
+      "available": true
+    },
+    {
+      "id": 103,
+      "name": "Cafe Combo",
+      "price": 180,
+      "category": "Combos",
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80",
+      "description": "Coffee plus a snack at a bundled price.",
+      "ingredients": "coffee, snack of the day",
+      "available": true
+    }
+  ],
+  "orders": [
+    {
+      "id": 5001,
+      "totalPrice": 225,
+      "status": "Completed",
+      "createdAt": "2026-03-23T14:09:23.130Z",
+      "items": [
+        {
+          "itemId": 102,
+          "name": "Veg Puff",
+          "price": 45,
+          "quantity": 1
+        },
+        {
+          "itemId": 103,
+          "name": "Cafe Combo",
+          "price": 180,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 5000,
+      "totalPrice": 240,
+      "status": "Completed",
+      "createdAt": "2026-03-23T13:56:33.522Z",
+      "items": [
+        {
+          "itemId": 101,
+          "name": "Cappuccino",
+          "price": 120,
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}

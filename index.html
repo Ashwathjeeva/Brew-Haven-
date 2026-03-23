@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Single Cafe System</title>
+    <meta
+      name="description"
+      content="Single cafe ordering system with menu, cart, admin dashboard, and per-item QR pages."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-a"></div>
+    <div class="background-orb orb-b"></div>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Single Cafe System</p>
+        <h1>Menu, orders, and item QR pages in one place.</h1>
+      </div>
+      <div class="topbar-actions">
+        <a class="chip" href="#menu-panel">Customer View</a>
+        <a class="chip" href="#admin-panel">Admin View</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel hero" id="menu-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Customer Side</p>
+            <h2>Scan an item QR, view details, and add it to the cart.</h2>
+          </div>
+          <div class="hero-actions">
+            <button class="secondary-btn" id="resetDemoBtn" type="button">Reset demo data</button>
+          </div>
+        </div>
+
+        <div id="itemFocus"></div>
+
+        <div class="split-grid">
+          <div class="content-column">
+            <div class="toolbar">
+              <div class="filter-list" id="categoryFilters"></div>
+              <div class="search-box">
+                <input id="menuSearch" type="search" placeholder="Search coffee, snacks, combos..." />
+              </div>
+            </div>
+            <div class="card-grid" id="menuGrid"></div>
+          </div>
+
+          <aside class="sidebar">
+            <div class="panel-card">
+              <div class="panel-card-heading">
+                <div>
+                  <p class="eyebrow">Cart</p>
+                  <h3>Current order</h3>
+                </div>
+                <span class="pill" id="cartCount">0 items</span>
+              </div>
+              <div id="cartList" class="stack"></div>
+              <div class="summary-row">
+                <span>Total</span>
+                <strong id="cartTotal">Rs 0</strong>
+              </div>
+              <button class="primary-btn" id="placeOrderBtn" type="button">Place order</button>
+              <p class="helper-text">Orders are saved locally and update live in the admin panel.</p>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-heading">
+                <div>
+                  <p class="eyebrow">Live status</p>
+                  <h3>Your latest order</h3>
+                </div>
+              </div>
+              <div id="customerOrders" class="stack"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Cafe Owner</p>
+            <h2>Manage items, QR codes, and order status.</h2>
+          </div>
+          <div class="stats" id="metricsStrip"></div>
+        </div>
+
+        <div class="split-grid admin-grid">
+          <div class="content-column">
+            <div class="panel-card">
+              <div class="panel-card-heading">
+                <div>
+                  <p class="eyebrow">Menu items</p>
+                  <h3>Add or edit a dish</h3>
+                </div>
+              </div>
+              <form id="itemForm" class="form-grid">
+                <input type="hidden" id="editingItemId" />
+                <label>
+                  <span>Name</span>
+                  <input id="itemName" required placeholder="Cappuccino" />
+                </label>
+                <label>
+                  <span>Price</span>
+                  <input id="itemPrice" type="number" min="0" step="1" required placeholder="120" />
+                </label>
+                <label>
+                  <span>Category</span>
+                  <select id="itemCategory">
+                    <option>Coffee</option>
+                    <option>Snacks</option>
+                    <option>Combos</option>
+                    <option>Dessert</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Image URL</span>
+                  <input id="itemImage" placeholder="https://..." />
+                </label>
+                <label class="span-2">
+                  <span>Description</span>
+                  <textarea id="itemDescription" rows="3" placeholder="Fresh espresso with steamed milk."></textarea>
+                </label>
+                <label class="span-2">
+                  <span>Ingredients</span>
+                  <input id="itemIngredients" placeholder="espresso, milk, foam" />
+                </label>
+                <label class="span-2 toggle-row">
+                  <input id="itemAvailable" type="checkbox" checked />
+                  <span>Available for ordering</span>
+                </label>
+                <div class="form-actions span-2">
+                  <button class="primary-btn" type="submit">Save item</button>
+                  <button class="secondary-btn" id="clearFormBtn" type="button">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-heading">
+                <div>
+                  <p class="eyebrow">QR codes</p>
+                  <h3>Auto-generated for every item</h3>
+                </div>
+              </div>
+              <div id="adminItems" class="admin-items"></div>
+            </div>
+          </div>
+
+          <aside class="sidebar">
+            <div class="panel-card">
+              <div class="panel-card-heading">
+                <div>
+                  <p class="eyebrow">Orders</p>
+                  <h3>Update order status live</h3>
+                </div>
+              </div>
+              <div id="adminOrders" class="stack"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <template id="menuCardTemplate">
+      <article class="menu-card">
+        <img alt="" class="menu-image" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div>
+              <p class="menu-category"></p>
+              <h3 class="menu-name"></h3>
+            </div>
+            <strong class="menu-price"></strong>
+          </div>
+          <p class="menu-description"></p>
+          <div class="menu-actions">
+            <button class="secondary-btn view-item-btn" type="button">View item</button>
+            <button class="primary-btn add-item-btn" type="button">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="cartRowTemplate">
+      <div class="cart-row">
+        <div>
+          <strong class="cart-name"></strong>
+          <p class="cart-meta"></p>
+        </div>
+        <div class="cart-row-actions">
+          <button class="icon-btn minus-btn" type="button">-</button>
+          <span class="cart-qty"></span>
+          <button class="icon-btn plus-btn" type="button">+</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="orderCardTemplate">
+      <article class="order-card">
+        <div class="order-card-top">
+          <div>
+            <p class="order-id"></p>
+            <h4 class="order-title"></h4>
+          </div>
+          <span class="status-pill"></span>
+        </div>
+        <p class="order-items"></p>
+        <div class="summary-row">
+          <span>Total</span>
+          <strong class="order-total"></strong>
+        </div>
+      </article>
+    </template>
+
+    <template id="adminItemTemplate">
+      <article class="admin-item-card">
+        <div class="admin-item-details">
+          <img alt="" class="admin-item-image" />
+          <div>
+            <div class="admin-item-head">
+              <div>
+                <p class="menu-category"></p>
+                <h4 class="menu-name"></h4>
+              </div>
+              <strong class="menu-price"></strong>
+            </div>
+            <p class="menu-description"></p>
+            <p class="ingredient-line"></p>
+            <p class="availability-line"></p>
+            <div class="inline-actions">
+              <button class="secondary-btn edit-item-btn" type="button">Edit</button>
+              <button class="secondary-btn delete-item-btn" type="button">Delete</button>
+            </div>
+          </div>
+        </div>
+        <div class="qr-block">
+          <canvas class="qr-canvas" width="160" height="160"></canvas>
+          <p class="qr-link"></p>
+          <div class="inline-actions">
+            <button class="secondary-btn copy-link-btn" type="button">Copy link</button>
+            <button class="primary-btn download-qr-btn" type="button">Download QR</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
